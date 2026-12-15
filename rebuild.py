@@ -542,8 +542,13 @@ WORKDATA = [{
     "kind": p["kind"], "cover": cover_path(p),
     "images": gallery_srcs(p), "videos": p["videos"],
     "posters": poster_paths(p), "frames": frame_paths(p),
+    "files": p.get("files", {}), "captions": p.get("captions", {}),
     "url": p["url_behance"],
 } for p in projects]
+# Self-hosted films (assets/films/*.mp4) play in a <video> instead of the Behance player.
+for _p in WORKDATA:
+    for _id, _src in _p["files"].items():
+        assert _id in _p["videos"] and (ROOT / _src).exists(), f"missing film {_src}"
 # 14th project: the UI/UX showcases. No gallery images (it opens case-studies/ instead), so it adds
 # nothing to the piece count; `href` + `label` are read by components/work-section.html.
 _ux_frames = ["assets/uiux/work-mosaic.jpg"] + [f"assets/uiux/{k}.jpg" for k in

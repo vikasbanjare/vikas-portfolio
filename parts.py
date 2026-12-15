@@ -134,7 +134,11 @@ SCRIPT = """
         p.videos.forEach(function (id) {
           // a real frame from THIS video, not the shared project cover
           var poster = (p.posters && p.posters[id]) || p.cover;
-          h += '<div data-ccv="' + esc(id) + '" data-cursor="Play" style="position:relative; aspect-ratio:16/9; border-radius:12px; overflow:hidden; border:1px solid rgba(255,255,255,.12); background:#0a1226; cursor:pointer;">' +
+          // a self-hosted film (assets/films) plays in <video>; a Behance id plays in the CCV player
+          var file = (p.files && p.files[id]) || '';
+          var cap = (p.captions && p.captions[id]) || '';
+          if (cap) h += '<figure style="margin:0;">';
+          h += '<div data-ccv="' + esc(id) + '"' + (file ? ' data-src="' + esc(file) + '"' : '') + ' data-cursor="Play" style="position:relative; aspect-ratio:16/9; border-radius:12px; overflow:hidden; border:1px solid rgba(255,255,255,.12); background:#0a1226; cursor:pointer;">' +
                  '<img src="' + esc(poster) + '" alt="" loading="lazy" style="width:100%; height:100%; object-fit:cover; opacity:.75; display:block;">' +
                  '<span style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none;">' +
                    '<span style="width:60px; height:60px; border-radius:50%; background:#b6f500; display:flex; align-items:center; justify-content:center; box-shadow:0 12px 40px rgba(182,245,0,.38);">' +
@@ -142,6 +146,7 @@ SCRIPT = """
                    '</span>' +
                  '</span>' +
                '</div>';
+          if (cap) h += '<figcaption style="padding:10px 2px 0; font-size:13px; color:#8da0c4;">' + esc(cap) + '</figcaption></figure>';
         });
         h += '</div>';
       }
@@ -164,6 +169,13 @@ SCRIPT = """
       }
       body.querySelectorAll('[data-ccv]').forEach(function (tile) {
         tile.addEventListener('click', function () {
+          var src = tile.getAttribute('data-src');
+          if (src) {
+            if (tile.querySelector('video')) return;   // already playing: let its own controls work
+            tile.innerHTML = '<video src="' + esc(src) + '" controls autoplay playsinline preload="metadata" ' +
+              'style="width:100%; height:100%; display:block; background:#000;"></video>';
+            return;
+          }
           // ponytail: iframe only on click — 33 eager players would stall the page
           var vid = encodeURIComponent(tile.getAttribute('data-ccv'));
           tile.innerHTML = '<iframe src="' + CCV + vid +

@@ -340,6 +340,8 @@
       "cover": "https://mir-s3-cdn-cf.behance.net/projects/max_808_webp/623745218106207.Y3JvcCwxMjg4LDEwMDgsMTM3LDA.png",
       "images": [],
       "videos": [
+        "sarvam-vision-2-1",
+        "cred-indusind-card",
         "SAAvaw6-ML4",
         "LyMP2J6mdWB",
         "VMZuKbdwyf3",
@@ -347,10 +349,20 @@
       ],
       "behanceSlug": "Motion-Graphic",
       "posters": {
+        "sarvam-vision-2-1": "assets/posters/sarvam-vision-2-1.jpg",
+        "cred-indusind-card": "assets/posters/cred-indusind-card.jpg",
         "SAAvaw6-ML4": "assets/posters/SAAvaw6-ML4.jpg",
         "LyMP2J6mdWB": "assets/posters/LyMP2J6mdWB.jpg",
         "VMZuKbdwyf3": "assets/posters/VMZuKbdwyf3.jpg",
         "-JeiJ2CFHUF": "assets/posters/-JeiJ2CFHUF.jpg"
+      },
+      "files": {
+        "sarvam-vision-2-1": "assets/films/sarvam-vision-2-1.mp4",
+        "cred-indusind-card": "assets/films/cred-indusind-card.mp4"
+      },
+      "captions": {
+        "sarvam-vision-2-1": "Sarvam Vision 2.1 · launch film (spec)",
+        "cred-indusind-card": "CRED IndusInd Bank RuPay card · launch film (spec)"
       }
     },
     {
