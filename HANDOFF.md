@@ -113,6 +113,9 @@ Section order after the build (polish.py runs last): hero · `#results` · `#wor
 
 9. **Portfolio pass** (`polish.py`, last step before the Safari prefixes): light is the default (`vb-theme` in localStorage, `html.vb-light`), dark stays on the switch. It removes `#os`, `#launches`, the career map and "A closer look", moves `#results` up, and adds the light hero tiles. The dark styles of injected components are mapped to light automatically by `light_css()`; cards scripts draw late get `themeLate()`. The work list shows `FEATURED` first, the rest behind "See all".
 
+10. **Design pass** (`polish.py`: `RESULTS_BODY`, `CONTACT`, `RAIL`, `NEW_CSS`): Results leads with the app-ad numbers from `performance/` (keep the two in step), Contact is dark in both themes and takes its email, phone and links from the constants in `rebuild.py`, and the dot rail is real links in page order. New blocks use classes and the `--vb-*` variables, not inline styles, so the host's theme walker leaves them alone. `html.vb-menu` is set while the menu is open.
+11. **Hero reel**: `make_reel.py` cuts `assets/reel/reel-*.mp4`; labels live in `HERO_REEL`. `case-studies/index.html` comes from `case-studies/hub_gen.py` and follows the site theme.
+
 ---
 
 ## 4. Rebuilding for a NEW person — the checklist

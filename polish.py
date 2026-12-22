@@ -101,7 +101,6 @@ body{font-family:'Onest',system-ui,sans-serif}
 }
 /* ---- one grid for every section: 72px edges, even rhythm, cards that line up ---- */
 #results,#work,#tools,#clients,#experience,#studio{padding-top:clamp(56px,9vh,104px)!important;padding-bottom:clamp(56px,9vh,104px)!important}
-#contact{padding-top:clamp(56px,9vh,104px)!important}
 [data-vbux] .vux-card{display:flex;flex-direction:column}
 [data-vbux] .vux-body{display:flex;flex-direction:column;flex:1;padding:18px 0 0}
 [data-vbux] .vux-foot{margin-top:auto}
@@ -115,7 +114,6 @@ html.vb-light #experience{background:#f4f6fb!important}
 html.vb-light #experience h2{color:#0a0f1e!important}
 html.vb-light #experience p{color:#4c5a75}
 html.vb-light #tools [style*="rgba(12, 23, 54"]{background:#fff!important}
-html.vb-light #contact a[href^="mailto"],html.vb-light #contact a[href*="linkedin"],html.vb-light #contact a[href*="behance"]{color:#4f7a00!important}
 html.vb-light [data-hero] [data-hero-fg]>div>div:first-child,html.vb-light [data-hero] [data-hero-fg]>div>span:first-child{color:#34415c!important}
 html.vb-light,html.vb-light body{background:#f4f6fb}
 html.vb-light [data-chrome="loader"]{background:#f4f6fb!important}
@@ -186,6 +184,175 @@ html.vb-light.vb-ontop [data-chrome="bar1"],html.vb-light.vb-ontop [data-chrome=
 @keyframes vbUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){html.vb-light [data-hero]{animation:none!important}html.vb-light [data-hero-fg]>div>*{animation:none!important;opacity:1!important}}
 """
+
+# ---- results: the app-ad numbers lead (all from performance/), then before/after, then the totals ----
+RESULTS_BODY = """
+  <div class="vbr2">
+    <a class="vbr2-lead" data-reveal="fig" href="performance/" data-cursor="Open">
+      <span class="vbr2-txt"><span class="vbr2-tag">m.Stock app ads</span>
+        <span class="vbr2-huge">28,500+</span>
+        <span class="vbr2-cap">people installed the app from ads I made and studied.</span>
+        <span class="vbr2-pair"><span><b>4.5&times;</b>bigger monthly budget by July</span><span><b>24%</b>cheaper to win each new user</span></span>
+        <span class="vbr2-go">See what made them work &rarr;</span></span>
+      <span class="vbr2-ads" aria-hidden="true">
+        <span><img src="assets/perf/gold-etf.jpg" alt="" loading="lazy" width="268" height="268"><i>71% cheaper</i></span>
+        <span><img src="assets/perf/scalper-mode.jpg" alt="" loading="lazy" width="268" height="268"><i>66% cheaper</i></span>
+        <span><img src="assets/perf/ten-orders.jpg" alt="" loading="lazy" width="268" height="268"><i>48% cheaper</i></span>
+      </span>
+    </a>
+    <div class="vbr2-side">
+      <div class="vbr2-card" data-reveal="q1"><span class="vbr2-turn"><s>1 day</s><em>&rarr;</em><b>30 min</b></span><p>Custom AI editing cut a full day of podcast work to half an hour.</p><small>Mirae Asset Capital Markets</small></div>
+      <div class="vbr2-card" data-reveal="q2"><span class="vbr2-turn"><b>+35%</b><em>output</em></span><p>Studio setups for 150+ channels. Productivity went up 25% too.</p><small>Unacademy</small></div>
+    </div>
+    <div class="vbr2-row">
+      <div class="vbr2-card" data-reveal="f1"><b class="vbr2-num">2,000+</b><h3>Videos produced</h3><p>Educational videos, with my editing team at Unacademy.</p></div>
+      <div class="vbr2-card" data-reveal="f2"><b class="vbr2-num">70%</b><h3>Design work automated</h3><p>Of daily design work, run by AI and templates.</p></div>
+      <div class="vbr2-card" data-reveal="f3"><b class="vbr2-num">1M+</b><h3>Subs in one month</h3><p>New YouTube subscribers in a single month.</p></div>
+    </div>
+  </div>
+</section>"""
+
+CONTACT = """<section id="contact" class="vbk" data-sec="contact" data-screen-label="Contact">
+  <div class="vbk-in">
+    <div class="vbk-top">
+      <div><span class="vbk-eye">Contact</span>
+        <h2><span data-lines="1">Tell me what<br>you're building.</span></h2>
+        <p>Ads, films, design or an AI workflow. Send a line about it and I'll reply.</p>
+        <div class="vbk-btns"><a class="vbk-main" href="mailto:__EMAIL__">Email me &rarr;</a><a href="tel:__TEL__">Call __PHONE__</a></div></div>
+      <ul>
+        <li><a href="mailto:__EMAIL__" data-cursor="Copy" data-copy="__EMAIL__"><small>Email</small><b>__EMAIL__</b><i aria-hidden="true">&rarr;</i></a></li>
+        <li><a href="__LINKEDIN__" target="_blank" rel="noopener"><small>LinkedIn</small><b>/in/vikasbanjare</b><i aria-hidden="true">&nearr;</i></a></li>
+        <li><a href="__BEHANCE__" target="_blank" rel="noopener"><small>Behance</small><b>/vikas-banjare</b><i aria-hidden="true">&nearr;</i></a></li>
+        <li><span class="vbk-row"><small>Mumbai</small><b data-clock="1">IST</b></span></li>
+      </ul>
+    </div>
+    <footer><span>&copy; 2026 Vikas Chandra Banjare. Directed, designed, edited and automated in-house.</span><a href="#top" data-cursor="Top">Back to top &uarr;</a></footer>
+  </div>
+</section>"""
+
+# the dot rail, in page order, as real links with a label on hover and keyboard focus
+RAIL = [("hero", "top", "Top"), ("results", "results", "Results"), ("work", "work", "Work"), ("tools", "tools", "Tools"),
+        ("clients", "clients", "Brands"), ("starchart", "experience", "Experience"), ("studio", "studio", "Studio"), ("contact", "contact", "Contact")]
+
+NEW_CSS = """
+/* ================= site-wide design pass ================= */
+:root{--vb-card:rgba(255,255,255,.035);--vb-line:rgba(255,255,255,.10);--vb-ink:#f6f9ff;--vb-body:#a3b3d2;--vb-lime:#b6f500;--vb-shadow:none}
+html.vb-light{--vb-card:#fff;--vb-line:rgba(16,24,48,.10);--vb-ink:#0a0f1e;--vb-body:#4c5a75;--vb-lime:#456b00;--vb-shadow:0 1px 2px rgba(16,24,48,.04),0 18px 40px -28px rgba(16,24,48,.28)}
+/* one column on every screen width: 1296px, centred */
+#results>header,#results>.vbr2,#experience>*:not([style*="position:absolute"]):not([style*="position: absolute"]),#studio>div:last-child,[data-vbwork2] .vw2-wrap{max-width:1296px!important;margin-left:auto!important;margin-right:auto!important}
+#clients>header,#clients>[data-client-readout]{max-width:calc(1296px + 2*clamp(20px,5vw,72px))!important}
+#clients>header{margin-bottom:26px!important}
+/* section labels and secondary text: readable greens and greys */
+html.vb-light #results>header span[style*="uppercase"],html.vb-light #clients header>div>span[style*="uppercase"],html.vb-light #studio span[style*="uppercase"],html.vb-light #tools span[style*="uppercase"],html.vb-light #experience span[style*="uppercase"]{color:#456b00!important}
+#tools [data-vbstack] span[style*="12.5px"]{font-size:14px!important}
+#tools>div>div:last-child>span{color:var(--vb-body)!important;font-size:12.5px!important}
+
+/* results */
+.vbr2{position:relative;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:18px}
+.vbr2-side .vbr2-turn{font-size:clamp(46px,4.6vw,68px)}.vbr2-side .vbr2-card p{margin-top:auto;padding-top:20px;font-size:16.5px;color:var(--vb-ink)}.vbr2-side .vbr2-card small{margin-top:0;padding-top:12px;color:var(--vb-body)}
+.vbr2-row{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.vbr2-side{display:grid;gap:18px}
+.vbr2-card{display:flex;flex-direction:column;padding:28px;border-radius:20px;background:var(--vb-card);border:1px solid var(--vb-line);box-shadow:var(--vb-shadow)}
+.vbr2-card h3{margin:14px 0 0;font:600 18px/1.25 'Space Grotesk',sans-serif;letter-spacing:-.02em;color:var(--vb-ink)}
+.vbr2-card p{margin:6px 0 0;font-size:15.5px;line-height:1.5;color:var(--vb-body);max-width:36ch}
+.vbr2-card small{margin-top:auto;padding-top:18px;font-size:13.5px;font-weight:600;color:var(--vb-ink)}
+.vbr2-num{font:400 clamp(56px,5.6vw,84px)/.9 'Instrument Serif',serif;letter-spacing:-.02em;color:var(--vb-lime)}
+.vbr2-turn{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 12px;font:400 clamp(40px,3.7vw,56px)/1 'Instrument Serif',serif;letter-spacing:-.02em;color:var(--vb-lime);margin-bottom:8px}
+.vbr2-turn b{font-weight:400}.vbr2-turn s{color:var(--vb-body);text-decoration-thickness:1.5px;opacity:.8}.vbr2-turn em{font:500 20px/1 'Space Grotesk',sans-serif;letter-spacing:-.01em;color:var(--vb-body)}
+.vbr2-lead{position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(170px,17vw,232px);gap:28px;padding:clamp(24px,2.8vw,40px);border-radius:20px;overflow:hidden;text-decoration:none;color:#eaf0ff;background:radial-gradient(90% 120% at 100% 0%,#1d3a1a 0%,rgba(29,58,26,0) 60%),#0a0f1e;border:1px solid rgba(255,255,255,.08)}
+.vbr2-txt{display:flex;flex-direction:column;align-items:flex-start}
+.vbr2-tag{font:600 13px/1 'Space Grotesk',sans-serif;color:#cfe0ff}
+.vbr2-huge{margin-top:auto;padding-top:34px;font:400 clamp(76px,9.4vw,138px)/.86 'Instrument Serif',serif;letter-spacing:-.035em;color:#b6f500}
+.vbr2-cap{margin-top:14px;font:500 clamp(18px,1.6vw,22px)/1.35 'Space Grotesk',sans-serif;letter-spacing:-.015em;color:#f6f9ff;max-width:24ch}
+.vbr2-pair{display:grid;grid-template-columns:repeat(2,auto);gap:28px;margin-top:26px;padding-top:20px;border-top:1px solid rgba(255,255,255,.16)}
+.vbr2-pair span{font-size:14.5px;line-height:1.4;color:#b9c6e0;max-width:18ch}.vbr2-pair b{display:block;font:400 38px/1 'Instrument Serif',serif;color:#f6f9ff;margin-bottom:6px}
+.vbr2-go{display:inline-flex;align-items:center;min-height:48px;margin-top:28px;padding:0 22px;border-radius:100px;background:#b6f500;color:#06140a;font:600 15px/1 'Space Grotesk',sans-serif;transition:background .3s ease}
+.vbr2-lead:hover .vbr2-go{background:#cbff3d}
+.vbr2-ads{display:flex;flex-direction:column;gap:14px;margin:calc(-1*clamp(24px,2.8vw,40px)) 0;justify-content:center;transform:rotate(4deg) scale(1.04)}
+.vbr2-ads span{position:relative;display:block}.vbr2-ads img{display:block;width:100%;height:auto;border-radius:14px}
+.vbr2-ads i{position:absolute;left:10px;bottom:10px;padding:7px 11px;border-radius:100px;background:#0a0f1e;color:#b6f500;font:600 13px/1 'Space Grotesk',sans-serif}
+.vbr2 a:focus-visible,.vbk a:focus-visible,.vbn:focus-visible{outline:3px solid #7fb800;outline-offset:3px}
+@media (max-width:980px){.vbr2{grid-template-columns:minmax(0,1fr)}.vbr2-side{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.vbr2,.vbr2-side,.vbr2-row{gap:12px}.vbr2-side,.vbr2-row{grid-template-columns:minmax(0,1fr)}
+  .vbr2-lead{grid-template-columns:minmax(0,1fr);gap:26px}.vbr2-ads{order:-1;flex-direction:row;gap:8px;margin:0;transform:none}.vbr2-ads span{flex:1 1 0;min-width:0}.vbr2-ads img{border-radius:10px}.vbr2-ads i{position:static;display:block;margin-top:8px;padding:0;background:none;font-size:13px}#results>header{gap:14px!important;margin-bottom:28px!important}
+  .vbr2-huge{padding-top:20px;font-size:clamp(76px,24vw,104px)}.vbr2-pair{gap:18px}.vbr2-card{padding:22px}
+  .vbr2-row .vbr2-card{display:grid;grid-template-columns:118px minmax(0,1fr);column-gap:16px}.vbr2-row .vbr2-num{grid-row:1/3;font-size:46px;line-height:1}.vbr2-row h3{margin:0}.vbr2-row p{margin-top:4px}}
+
+/* tools: same heading as every other section; white cards on the light page */
+#tools h2{font-size:clamp(30px,3.7vw,54px)!important;font-weight:600!important;line-height:1.05!important;max-width:none!important;margin:0}
+html.vb-light #tools [data-vbtools]>*,html.vb-light #experience [data-exp]{background:#fff!important;border-color:rgba(16,24,48,.10)!important;box-shadow:var(--vb-shadow)}
+#tools [data-vbtools] [style*="font-size:13"],#experience [data-exp] [style*="font-size:13"],#tools [data-vbtools] [style*="font-size: 13"],#experience [data-exp] [style*="font-size: 13"],#experience [data-exp] li{font-size:15px!important;line-height:1.55!important}
+#tools [data-vbtools] [style*="uppercase"]{letter-spacing:.08em!important}
+
+#tools h2 span{white-space:nowrap}
+html:not(.vb-light) #experience [data-exp] [style*="letter-spacing"]:not([style*="Grotesk"]):not([style*="182"]):not([style*="b6f500"]),html:not(.vb-light) #tools [data-vbtools] [style*="uppercase"]:not([style*="b6f500"]):not([style*="182"]){color:#9fb0d0!important}
+/* brands: full-strength logos */
+#clients [data-reveal="clients-wall"] [style*="opacity"]{opacity:1!important;filter:none!important}
+html.vb-light #clients [data-reveal="clients-wall"] [style*="border-radius"]{box-shadow:inset 0 0 0 1px rgba(16,24,48,.08)!important}
+#clients [data-client-readout]{margin-bottom:12px!important}
+
+#clients [data-reveal="clients-wall"] [style*="border-radius"]{overflow:hidden}
+/* experience: a timeline, newest first */
+#experience [data-exp-toggle]{align-self:flex-start;min-height:44px;padding:0;border:0;background:none;cursor:pointer;font-family:inherit;text-align:left}
+html.vb-light #experience [data-exp-toggle]{color:#456b00!important}
+#experience [data-exp-toggle]:focus-visible{outline:3px solid #7fb800;outline-offset:3px;border-radius:4px}
+@media (min-width:1000px){#experience [data-vbexp]{position:relative;padding-top:38px;margin-top:0;align-items:start}
+  #experience [data-vbexp]:before{content:"";position:absolute;left:6px;right:0;top:6px;height:2px;background:linear-gradient(90deg,#8fc400,var(--vb-line) 38%,var(--vb-line))}
+  #experience [data-exp]{position:relative}
+  #experience [data-exp]:before{content:"";position:absolute;left:0;top:-39px;width:12px;height:12px;border-radius:50%;background:#04060d;box-shadow:inset 0 0 0 2px #5d6e8e}
+  html.vb-light #experience [data-exp]:before{background:#f4f6fb;box-shadow:inset 0 0 0 2px #7b88a0}
+  html #experience [data-exp]:first-child:before,html.vb-light #experience [data-exp]:first-child:before{background:#8fc400;box-shadow:0 0 0 5px rgba(143,196,0,.2)}}
+
+/* studio: numbers and copy share one left edge */
+#studio [data-reveal]>div{display:grid!important;grid-template-columns:44px minmax(0,1fr);gap:0!important}
+#studio [data-reveal]>div>span{font:400 22px/1 'Instrument Serif',serif!important;letter-spacing:0!important;color:var(--vb-lime)!important}
+#studio [data-reveal]>p{margin-left:44px!important;font-size:16.5px!important}
+
+/* contact: the page closes on ink in both themes */
+.vbk{position:relative;z-index:2;overflow:hidden;padding:clamp(72px,11vh,128px) clamp(20px,5vw,72px) 28px;background:radial-gradient(70% 90% at 85% 0%,#1d3a1a 0%,rgba(29,58,26,0) 65%),#0a0f1e;font-family:'Onest',system-ui,sans-serif;color:#eaf0ff}
+.vbk-in{max-width:1296px;margin:0 auto}
+.vbk-top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:end}
+.vbk-eye{font:600 12px/1 'Onest',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#b6f500}
+.vbk h2{margin:20px 0 0;font:600 clamp(42px,6.4vw,96px)/.98 'Space Grotesk',sans-serif;letter-spacing:-.045em;color:#f6f9ff}
+.vbk p{margin:22px 0 0;font-size:clamp(16px,1.3vw,19px);line-height:1.5;color:#b9c6e0;max-width:40ch}
+.vbk-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.vbk-btns a{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;border-radius:100px;font:600 16px/1 'Space Grotesk',sans-serif;text-decoration:none;color:#f6f9ff;background:rgba(255,255,255,.1);transition:background .3s ease}
+.vbk-btns a:hover{background:rgba(255,255,255,.18)}.vbk-btns .vbk-main{background:#b6f500;color:#06140a}.vbk-btns .vbk-main:hover{background:#cbff3d}
+.vbk ul{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.16)}
+.vbk li{border-bottom:1px solid rgba(255,255,255,.16)}
+.vbk li a,.vbk-row{display:grid;grid-template-columns:92px minmax(0,1fr) auto;align-items:center;min-height:66px;color:#f6f9ff;text-decoration:none}
+.vbk li small{font-size:14px;color:#a9bcdd}.vbk li b{font:500 clamp(16px,1.35vw,19px)/1.3 'Space Grotesk',sans-serif;letter-spacing:-.01em;overflow-wrap:anywhere}
+.vbk li i{font-style:normal;font-size:18px;color:#b6f500;transition:transform .35s cubic-bezier(.2,.7,.3,1)}.vbk li a:hover b{color:#b6f500}.vbk li a:hover i{transform:translateX(5px)}
+.vbk footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;margin-top:clamp(56px,9vh,104px);padding-top:16px;border-top:1px solid rgba(255,255,255,.12);font-size:14px;color:#a9bcdd}
+.vbk footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:#eaf0ff;text-decoration:none}
+@media (max-width:900px){.vbk-top{grid-template-columns:minmax(0,1fr);align-items:start}}
+
+/* dot rail */
+[data-vbrail]{gap:0!important;padding:8px 5px!important}
+.vbn{position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%}
+.vbn em{position:absolute;right:38px;padding:8px 12px;border-radius:100px;background:#0a0f1e;color:#fff;font:600 13px/1 'Space Grotesk',sans-serif;white-space:nowrap;opacity:0;transform:translateX(6px);transition:opacity .2s ease,transform .25s ease;pointer-events:none}
+.vbn:hover em,.vbn:focus-visible em{opacity:1;transform:none}
+html:not(.vb-light) .vbn [data-nav]:not([style*="182, 245"]){background:#6b7fa8!important}
+
+/* menu open over the reel: the bar goes back to dark type, or it vanishes on the light panel */
+html.vb-light.vb-ontop.vb-menu [data-chrome="header"] a:not([href="#contact"]),html.vb-light.vb-ontop.vb-menu [data-chrome="header"] a:not([href="#contact"]) *,html.vb-light.vb-ontop.vb-menu [data-chrome="header"] button,html.vb-light.vb-ontop.vb-menu [data-chrome="header"] button *{color:#0a0f1e!important}
+html.vb-light.vb-ontop.vb-menu [data-chrome="header"] button{background:rgba(16,24,48,.06)!important;border-color:rgba(16,24,48,.14)!important}
+html.vb-light.vb-ontop.vb-menu [data-chrome="header"] svg [stroke]{stroke:#0a0f1e}
+html.vb-light.vb-ontop.vb-menu [data-chrome="bar1"],html.vb-light.vb-ontop.vb-menu [data-chrome="bar2"]{background:#0a0f1e!important}
+[data-chrome="menu"] a:not([data-menu-link]){display:inline-flex;align-items:center;min-height:44px}
+/* gallery is dark in both themes, so its close button stays light */
+[data-vbgal-close]{color:#fff!important;border-color:rgba(255,255,255,.4)!important;background:rgba(255,255,255,.12)!important}
+[data-vbgal-close]:hover{color:#06140a!important;background:#b6f500!important;border-color:#b6f500!important}
+[data-vbgal-close] svg [stroke]{stroke:currentColor}
+/* header on phones */
+@media (max-width:760px){[data-chrome="header"]{padding-left:20px!important;padding-right:20px!important;gap:8px!important}[data-chrome="header"] a[href="#contact"]{min-height:44px;align-items:center}[data-chrome="header"]>*{min-width:0}[data-chrome="header"] a[href="#top"],[data-chrome="header"]>a:first-child{font-size:16px!important}[data-chrome="menu-btn"]{padding-left:14px!important;padding-right:14px!important;min-height:44px}}
+
+/* reel: shade the corner the words sit in, leave the picture clean elsewhere */
+.vbr-shade{background:radial-gradient(95% 105% at 0% 100%,rgba(5,7,13,.94) 0%,rgba(5,7,13,.78) 38%,rgba(5,7,13,0) 78%),linear-gradient(0deg,rgba(5,7,13,.82) 0%,rgba(5,7,13,.12) 38%,rgba(5,7,13,0) 62%,rgba(5,7,13,.62) 100%)}
+@media (max-width:760px){.vbr-shade{background:linear-gradient(0deg,rgba(5,7,13,.96) 0%,rgba(5,7,13,.86) 48%,rgba(5,7,13,.12) 74%,rgba(5,7,13,.6) 100%)}}
+@media (prefers-reduced-motion:reduce){.vbk li i,.vbn em,.vbr2-go{transition:none}}
+"""
+
 
 JS = r"""
 (function () {
@@ -336,7 +503,12 @@ JS = r"""
     btn.addEventListener('click', function () {
       setTimeout(function () { var l = false; try { l = localStorage.getItem(KEY) === 'light'; } catch (e) {} setClass(l); tick(l); }, 30);
     });
-    nav.parentElement.setAttribute('data-vbrail', '');
+    // the menu button flips its own label; mirror that as a class so the bar can change colour with it
+    var lab = document.querySelector('[data-chrome="menu-btn"]') || document.querySelector('[data-chrome="header"] button:last-of-type');
+    if (lab && window.MutationObserver) {
+      var flip = function () { if (/close/i.test(lab.textContent)) { root.classList.add('vb-menu'); } else { root.classList.remove('vb-menu'); } };
+      new MutationObserver(flip).observe(lab, { childList: true, characterData: true, subtree: true });
+    }
     var gone = document.querySelectorAll('[data-nav="os"],[data-nav="launches"]');
     for (var i = 0; i < gone.length; i++) { gone[i].style.display = 'none'; }
     var hints = document.querySelectorAll('[data-hero] *');
@@ -413,6 +585,32 @@ def apply(tpl, manifest, head_anchor, dark_css):
     at = tpl.index("<section data-vbwork2")
     tpl = tpl[:at] + block + tpl[at:]
 
+    # the hero kept the dot lit after the next section had already claimed it
+    sub("if (this._lightNav && y < vh * 0.5)", "if (this._lightNav && y < vh * 0.4)")
+    # the loader only counts, nothing waits on it: about 0.6 s instead of 2
+    sub("n + Math.max(0.7, (100 - n) * 0.035)", "n + Math.max(2.4, (100 - n) * 0.1)")
+    sub("setTimeout(finish, 340)", "setTimeout(finish, 90)")
+
+    # design pass: new results body, new contact section, dot rail in page order
+    a, b = _section(tpl, "results")
+    h = tpl.index("</header>", a) + len("</header>")
+    assert h < b
+    tpl = tpl[:h] + RESULTS_BODY + tpl[b:]
+    a, b = _section(tpl, "contact")
+    old = tpl[a:b]
+    get = lambda rx: re.search(rx, old).group(1)
+    new = CONTACT
+    for k, v in (("__EMAIL__", get(r'href="mailto:([^"]+)"')), ("__TEL__", get(r'href="tel:([^"]+)"')), ("__PHONE__", get(r'href="tel:[^>]*>([^<]+)<')),
+                 ("__LINKEDIN__", get(r'href="(https://www\.linkedin[^"]+)"')), ("__BEHANCE__", get(r'href="(https://www\.behance[^"]+)"'))):
+        new = new.replace(k, v)
+    tpl = tpl[:a] + new + tpl[b:]
+    a = tpl.index('<div ref="{{ navRef }}"')
+    b = tpl.index("</div>", a)
+    dot = 'style="width:9px; height:9px; border-radius:50%; background:#243357; transition:all .4s ease;"'
+    open_tag = tpl[a:tpl.index(">", a)].replace("<div ", "<div data-vbrail ")
+    tpl = tpl[:a] + open_tag + ">" + "".join(f'<a class="vbn" href="#{i if i != "top" else ""}" aria-label="{l}"><span data-nav="{k}" {dot}></span><em aria-hidden="true">{l}</em></a>' for k, i, l in RAIL) + tpl[b:]
+    sub('<section id="tools" style="', '<section id="tools" data-sec="tools" style="')
+
     # the numbers on section labels could never match the menu, so the labels lose them
     tpl = re.sub(r">\d{2,3} — ([^<]{2,40}<)", r">\1", tpl)
 
@@ -436,5 +634,5 @@ def apply(tpl, manifest, head_anchor, dark_css):
 
     manifest[POLISH_UUID] = {"mime": "text/javascript", "compressed": False, "data": base64.b64encode(JS.encode()).decode()}
     tpl = tpl.replace(head_anchor, head_anchor + f'\n<script src="{POLISH_UUID}"></script>', 1)
-    tpl = tpl.replace("</head>", "<style>" + "".join(light_css(c) for c in dark_css) + CSS + "</style></head>", 1)
+    tpl = tpl.replace("</head>", "<style>" + "".join(light_css(c) for c in dark_css) + CSS + NEW_CSS + "</style></head>", 1)
     return tpl

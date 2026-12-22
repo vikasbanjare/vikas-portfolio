@@ -297,7 +297,7 @@ TOOLS_SECTION = """
     </div>
 
     <div style="position:relative; border:1px solid rgba(255,255,255,.1); border-radius:18px; background:linear-gradient(180deg, rgba(12,23,54,.5), rgba(4,6,13,0)); padding:clamp(14px,2vw,24px) clamp(14px,2vw,30px) 4px; margin-bottom:clamp(20px,3vh,34px); overflow-x:auto;">
-      <svg data-vbpipe viewBox="0 30 1020 116" preserveAspectRatio="xMidYMid meet" style="display:block; width:100%; min-width:620px; height:auto; overflow:visible;" role="img" aria-label="Production pipeline: idea, ContentIntel, CutPilot, Pulse, Daxio, live">
+      <svg data-vbpipe viewBox="0 30 1020 116" preserveAspectRatio="xMidYMid meet" style="display:block; width:100%; min-width:620px; height:auto; overflow:visible;" role="img" aria-label="Production pipeline: idea, VoiceFlow, ContentIntel, Pulse, Daxio, live">
         <line class="vb-wire" x1="70" y1="62" x2="950" y2="62" stroke="#2f6bff" stroke-opacity=".55" stroke-width="1.6"></line>
         __NODES__
       </svg>
@@ -343,8 +343,8 @@ def pipeline_nodes():
             f'<text x="{x}" y="106" text-anchor="middle" fill="{"#f6f9ff" if tool else "#8da0c4"}" '
             f'font-family="Space Grotesk, sans-serif" font-size="{14 if tool else 12.5}" '
             f'font-weight="{600 if tool else 500}">{label}</text>'
-            f'<text x="{x}" y="127" text-anchor="middle" fill="#5d6e8e" '
-            f'font-family="Onest, sans-serif" font-size="11">{sub}</text>'
+            f'<text x="{x}" y="127" text-anchor="middle" fill="#8da0c4" '
+            f'font-family="Onest, sans-serif" font-size="12.5">{sub}</text>'
             f"</g>"
         )
     return "".join(out)
@@ -566,7 +566,7 @@ EXP_SCRIPT = """
         '<span style="font-family:\\'Space Grotesk\\',sans-serif; font-size:13.5px; font-weight:600; color:#cfe0ff;">' + e.role + '</span>' +
         '<span style="font-size:13.5px; line-height:1.62; color:#8da0c4;">' + e.lead + '</span>' +
         '<ul data-exp-more style="max-height:0; overflow:hidden; transition:max-height .55s cubic-bezier(.2,.7,.3,1); margin:0; padding:0;">' + bullets + '</ul>' +
-        '<span data-exp-toggle style="margin-top:auto; font-size:13px; font-weight:600; color:#b6f500;">Read the detail +</span>';
+        '<button type="button" data-exp-toggle aria-expanded="false" style="margin-top:auto; font-size:14.5px; font-weight:600; color:#b6f500;">Read the detail +</button>';
 
       var open = false;
       card.addEventListener('click', function () {
@@ -575,6 +575,7 @@ EXP_SCRIPT = """
         var tg = card.querySelector('[data-exp-toggle]');
         ul.style.maxHeight = open ? ul.scrollHeight + 'px' : '0';
         tg.textContent = open ? 'Close \\u2212' : 'Read the detail +';
+        tg.setAttribute('aria-expanded', open ? 'true' : 'false');
       });
       card.addEventListener('mouseenter', function () {
         card.style.transform = 'translateY(-5px)';
