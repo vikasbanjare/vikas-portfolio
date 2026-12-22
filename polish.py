@@ -71,13 +71,13 @@ def _section(tpl, sid):
     return a, tpl.index("</section>", i) + len("</section>")
 
 
-HERO_REEL = """<div class="vbr" data-vbr><img class="vbr-f" src="assets/posters/-KFeN_snxTq.jpg" alt="" data-label="Podcast Videos"><img class="vbr-f" src="assets/reel/sarvam-form.jpg" alt="" data-label="Sarvam Vision 2.1"><img class="vbr-f" src="assets/posters/Ue5FrWQ22dv.jpg" alt="" data-label="Wealthy YT Ads"><img class="vbr-f" src="assets/reel/cred-fox.jpg" alt="" data-label="CRED card film"><img class="vbr-f" src="assets/posters/CfjDPnZeIzE.jpg" alt="" data-label="Trailer Video"><img class="vbr-f" src="assets/posters/It7qHBhrcqT.jpg" alt="" data-label="Wealthy YT Ads"><img class="vbr-f" src="assets/reel/sarvam-logo.jpg" alt="" data-label="Sarvam Vision 2.1"><img class="vbr-f" src="assets/posters/Em7TeX2SqTn.jpg" alt="" data-label="Podcast Videos"><img class="vbr-f" src="assets/reel/cred-card.jpg" alt="" data-label="CRED card film"><img class="vbr-f" src="assets/posters/WKC6FEWm7QR.jpg" alt="" data-label="Trailer Video"><img class="vbr-f" src="assets/posters/R94zxhnXTCH.jpg" alt="" data-label="Podcast Videos"><img class="vbr-f" src="assets/posters/JNLiwdqkjxh.jpg" alt="" data-label="Wealthy YT Ads"><div class="vbr-flash"></div><div class="vbr-shade"></div>
+HERO_REEL = """<div class="vbr" data-vbr><video class="vbr-v" data-vbr-v data-src="assets/reel/reel-1280.mp4" data-src-small="assets/reel/reel-854.mp4" data-seg="2.8" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video><img class="vbr-f" src="assets/reel/shot-01.jpg" alt="" data-label="m.Stock ads"><img class="vbr-f" data-src="assets/reel/shot-02.jpg" alt="" data-label="Sarvam Vision 2.1"><img class="vbr-f" data-src="assets/reel/shot-03.jpg" alt="" data-label="Podcast Videos"><img class="vbr-f" data-src="assets/reel/shot-04.jpg" alt="" data-label="CRED card film"><img class="vbr-f" data-src="assets/reel/shot-05.jpg" alt="" data-label="m.Stock ads"><img class="vbr-f" data-src="assets/reel/shot-06.jpg" alt="" data-label="Wealthy YT Ads"><img class="vbr-f" data-src="assets/reel/shot-07.jpg" alt="" data-label="CRED card film"><img class="vbr-f" data-src="assets/reel/shot-08.jpg" alt="" data-label="Trailer Video"><img class="vbr-f" data-src="assets/reel/shot-09.jpg" alt="" data-label="m.Stock ads"><img class="vbr-f" data-src="assets/reel/shot-10.jpg" alt="" data-label="Sarvam Vision 2.1"><img class="vbr-f" data-src="assets/reel/shot-11.jpg" alt="" data-label="Podcast Videos"><img class="vbr-f" data-src="assets/reel/shot-12.jpg" alt="" data-label="CRED card film"><div class="vbr-flash"></div><div class="vbr-shade"></div>
 <div class="vbr-in"><div class="vbr-main"><p class="vbr-kick"><i></i>AI-powered creative &middot; Video &middot; Edit &middot; Design</p>
 <h2 class="vbr-h">Vikas Banjare</h2>
 <p class="vbr-p">Ads that earn their spend.</p>
 <p class="vbr-s">I make fintech app ads with AI, learn what people respond to, and make the next round better.</p>
 <div class="vbr-btns"><a href="#work">See the work &rarr;</a><a href="performance/">See what worked &rarr;</a></div></div>
-<div class="vbr-side"><span class="vbr-now" data-vbr-now><b>01</b> / 12 &middot; Podcast Videos</span><div class="vbr-bars"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div></div>
+<div class="vbr-side"><span class="vbr-now" data-vbr-now><b>01</b> / 12 &middot; m.Stock ads</span><div class="vbr-bars"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div></div>
 </div>"""
 
 CSS = """
@@ -147,6 +147,8 @@ html.vb-light .vbr{position:absolute;inset:0;z-index:4;display:block;overflow:hi
 .vbr-f.on{opacity:1;animation:vbKenA 2.8s linear both}.vbr-f.on.alt{animation-name:vbKenB}
 @keyframes vbKenA{from{transform:scale(1.08) translate(-1.2%,.6%)}to{transform:scale(1.2) translate(1.2%,-.8%)}}
 @keyframes vbKenB{from{transform:scale(1.2) translate(1%,-.6%)}to{transform:scale(1.08) translate(-1%,.8%)}}
+.vbr-v{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;opacity:0;transition:opacity .45s ease;pointer-events:none}
+.vbr.live .vbr-v{opacity:1}.vbr.live .vbr-f{visibility:hidden}
 .vbr-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}.vbr-flash.go{animation:vbFlash .28s ease-out}
 @keyframes vbFlash{0%{opacity:.18}100%{opacity:0}}
 .vbr-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,7,13,.94) 0%,rgba(5,7,13,.55) 42%,rgba(5,7,13,.25) 70%,rgba(5,7,13,.6) 100%),radial-gradient(120% 90% at 50% 45%,rgba(5,7,13,0) 55%,rgba(5,7,13,.55) 100%)}
@@ -167,7 +169,7 @@ html.vb-light [data-hero] .vbr .vbr-now b{color:#fff!important;font-weight:600}
 .vbr-bars{display:flex;gap:4px;margin-top:12px}
 html.vb-light [data-hero] .vbr .vbr-bars span{position:relative;flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.22)!important;overflow:hidden}
 .vbr-bars span:after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
-.vbr-bars span.done:after{transform:scaleX(1)}.vbr-bars span.on:after{animation:vbBar 2.8s linear both}
+.vbr-bars span.done:after{transform:scaleX(1)}.vbr-bars span.on:after{animation:vbBar 2.8s linear both;animation-delay:var(--vbr-at,0s)}.vbr.wait .vbr-bars span.on:after{animation-play-state:paused}
 @keyframes vbBar{to{transform:scaleX(1)}}
 html.vb-motion.vb-light .vbr-in>*{opacity:0}
 html.vb-ready.vb-light .vbr-in>*{animation:vbUp 1s cubic-bezier(.16,1,.3,1) both}
@@ -203,29 +205,87 @@ JS = r"""
       setTimeout(ready, 100);
     })();
   })();
-  // showreel: hard cuts between film stills every 2.8s, each with its own slow camera move; starts once the loader has gone
+  // showreel: one silent looping video of 12 shots x 2.8 s with hard cuts. The counter, bars and flash follow
+  // video.currentTime, so they stay on the cut even after buffering. Until the video is really playing -
+  // and for reduced motion, data saver, or any failure - the same 12 shots run as stills with a slow camera move.
   (function () {
     var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var conn = navigator.connection || {};
+    var lean = !!conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
     (function bind(k) {
       var box = document.querySelector('[data-vbr]');
       if (!box) { if (k < 100) { setTimeout(function () { bind(k + 1); }, 100); } return; }
-      var f = box.querySelectorAll('.vbr-f'), bars = box.querySelectorAll('.vbr-bars span'), now = box.querySelector('[data-vbr-now]'), flash = box.querySelector('.vbr-flash'), i = -1;
-      function pad(v) { return v < 10 ? '0' + v : '' + v; }
-      function cut() {
-        var prev = i;
-        i = (i + 1) % f.length;
-        if (prev > -1) { f[prev].className = 'vbr-f'; }
-        f[i].className = 'vbr-f on' + (i % 2 ? ' alt' : '');
-        for (var j = 0; j < bars.length; j++) { bars[j].className = j < i ? 'done' : (j === i ? 'on' : ''); }
-        now.innerHTML = '<b>' + pad(i + 1) + '</b> / ' + pad(f.length) + ' &middot; ' + f[i].getAttribute('data-label');
-        if (prev > -1 && !still) { flash.className = 'vbr-flash'; void flash.offsetWidth; flash.className = 'vbr-flash go'; }
+      var f = box.querySelectorAll('.vbr-f'), bars = box.querySelectorAll('.vbr-bars span'), now = box.querySelector('[data-vbr-now]'), flash = box.querySelector('.vbr-flash');
+      var v = box.querySelector('[data-vbr-v]'), seg = v ? parseFloat(v.getAttribute('data-seg')) || 2.8 : 2.8;
+      var i = -1, timer = null, live = false, raf = 0, seen = false, started = false;
+      function pad(n) { return n < 10 ? '0' + n : '' + n; }
+      function want(n) { var im = f[n % f.length], src = im.getAttribute('data-src'); if (src && !im.getAttribute('src')) { im.setAttribute('src', src); } }
+      function bar(n, at) {   // restart the shot's bar, already 'at' seconds in
+        var b = bars[n]; if (!b) { return; }
+        b.className = ''; void b.offsetWidth;
+        b.style.setProperty('--vbr-at', (-at).toFixed(3) + 's');
+        b.className = 'on';
+      }
+      function show(n, at) {
+        var prev = i; i = n;
+        if (!live) { if (prev > -1) { f[prev].className = 'vbr-f'; } want(n); f[n].className = 'vbr-f on' + (n % 2 ? ' alt' : ''); want(n + 1); }
+        for (var j = 0; j < bars.length; j++) { if (j !== n) { bars[j].className = j < n ? 'done' : ''; } }
+        bar(n, at || 0);
+        now.innerHTML = '<b>' + pad(n + 1) + '</b> / ' + pad(f.length) + ' &middot; ';
+        now.appendChild(document.createTextNode(f[n].getAttribute('data-label') || ''));
+        if (prev > -1 && prev !== n && !still) { flash.className = 'vbr-flash'; void flash.offsetWidth; flash.className = 'vbr-flash go'; }
+      }
+      function stills() { if (!timer && !still) { timer = setInterval(function () { show((i + 1) % f.length, 0); }, seg * 1000); } }
+      function tick() {   // video mode: whichever shot the playhead is in is the shot on screen
+        var t = v.currentTime || 0, n = Math.floor(t / seg) % f.length;
+        if (n !== i) { show(n, t - Math.floor(t / seg) * seg); }
+        raf = window.requestAnimationFrame(tick);
+      }
+      function stop() { if (raf) { window.cancelAnimationFrame(raf); raf = 0; } }
+      function fail() {   // back to the stills, from the shot that was showing
+        stop(); live = false; box.classList.remove('live'); box.classList.remove('wait');
+        if (v) { try { v.pause(); } catch (e) {} v.removeAttribute('src'); try { v.load(); } catch (e) {} v = null; }
+        if (i > -1) { want(i); f[i].className = 'vbr-f on'; }
+        stills();
+      }
+      function play() { if (!v) { return; } var p = v.play(); if (p && p.then) { p.then(null, function () { if (!live) { fail(); } }); } }
+      function start() {   // first time the hero is on screen: fetch the right size and play muted inline (autoplay-safe)
+        if (started || !v) { return; }
+        started = true;
+        var small = (window.innerWidth || 1280) <= 900 && v.getAttribute('data-src-small');
+        v.muted = true; v.defaultMuted = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.playsInline = true;
+        v.addEventListener('playing', function () {
+          box.classList.remove('wait');
+          if (!live) { live = true; if (timer) { clearInterval(timer); timer = null; } box.classList.add('live'); i = -1; }
+          else { var t = v.currentTime || 0; bar(i, t - Math.floor(t / seg) * seg); }   // re-sync the bar after a stall
+          stop(); tick();
+        });
+        v.addEventListener('waiting', function () { if (live) { box.classList.add('wait'); } });
+        v.addEventListener('pause', stop);
+        v.addEventListener('error', fail);
+        v.src = small || v.getAttribute('data-src');
+        v.load(); play();
+        setTimeout(function () { if (v && !live) { fail(); } }, 12000);   // never stuck on a video that will not start
       }
       var hero = document.querySelector('[data-hero]');
       function top() { if (hero && window.pageYOffset < hero.offsetHeight - 80) { root.classList.add('vb-ontop'); } else { root.classList.remove('vb-ontop'); } }
       top(); window.addEventListener('scroll', top, { passive: true });
-      cut();
+      show(0, 0);
       if (still) { return; }
-      (function go() { if (root.classList.contains('vb-ready')) { setInterval(cut, 2800); } else { setTimeout(go, 100); } })();
+      var ok = !lean && v && v.canPlayType && v.canPlayType('video/mp4; codecs="avc1.640028"') !== '';
+      if (!ok && v) { v = null; }
+      (function go() {
+        if (!root.classList.contains('vb-ready')) { setTimeout(go, 100); return; }
+        stills();
+        if (!v) { return; }
+        if (!('IntersectionObserver' in window)) { start(); return; }
+        // ponytail: also gates the dark theme, where the reel is display:none and never intersects
+        new IntersectionObserver(function (es) {
+          seen = es[0].isIntersecting;
+          if (seen) { start(); if (live && v && v.paused) { play(); } }
+          else if (live && v && !v.paused) { v.pause(); }
+        }, { threshold: 0.15 }).observe(box);
+      })();
     })(0);
   })();
   function setClass(on) { if (on) { root.classList.add('vb-light'); } else { root.classList.remove('vb-light'); } }
